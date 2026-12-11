@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shoprank"
+version = "0.1.0"
+description = "E-commerce search, ranking and sponsored-ads engine on the Amazon ESCI dataset"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "duckdb",
+    "scipy",
+    "scikit-learn",
+    "lightgbm",
+    "bm25s",
+    "PyStemmer",
+]
+
+[project.optional-dependencies]
+# Neural models: two-tower retrieval, cross-encoder reranking, DeepFM.
+neural = ["torch", "sentence-transformers", "datasets", "accelerate", "faiss-cpu"]
+# Demo API.
+serve = ["fastapi", "uvicorn"]
+# Full-data Avazu feature pipeline (also needs Java).
+spark = ["pyspark"]
+dev = ["pytest", "httpx", "jupyter", "matplotlib", "mlflow"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

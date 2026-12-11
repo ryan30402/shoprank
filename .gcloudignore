@@ -1,0 +1,17 @@
+# Files excluded from the upload for `gcloud run deploy --source .` (same rules as .dockerignore).
+.git
+.venv
+**/__pycache__
+**/*.egg-info
+.pytest_cache
+tests
+scripts
+dags
+runs
+features
+results
+mlruns
+data/*
+!data/serving
+models/*
+!models/registry
