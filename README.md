@@ -1,8 +1,7 @@
-# ShopRank starter kit
+# ShopRank
 
 Building blocks for an e-commerce search, ranking and sponsored-ads project on the
-Amazon Shopping Queries (ESCI) dataset. Replace this file with your own README when
-the project has results.
+Amazon Shopping Queries (ESCI) dataset.
 
 ## Quick start
 
@@ -12,6 +11,67 @@ pip install -e ".[dev]"          # core + tests
 pytest -q                        # unit tests, a few seconds
 make toy                         # phase-1 pipeline on synthetic data, no download
 pip install -e ".[neural,serve]" # torch, sentence-transformers, faiss, fastapi (when needed)
+```
+
+## Evaluation
+
+Every ranking number in this repo comes from one function, `shoprank.metrics.evaluate`,
+and is reported under one of two settings. Scores from different settings are not
+comparable, so each result names its setting.
+
+### Data and splits
+
+- Amazon Shopping Queries (ESCI), US locale, reduced version (`small_version == 1`),
+  the subset used by the official ranking task.
+- 29,844 queries and 601,354 query-product judgements. A query has a median of 16
+  judged products (mean 20.1, max 188).
+- Label share: Exact 43.5%, Substitute 35.1%, Irrelevant 16.9%, Complement 4.5%.
+- The dataset ships with train (20,888 queries) and test (8,956 queries). 10% of the
+  train queries (2,089) are held out as a dev set. The split is by `query_id` with a
+  fixed seed, so no query appears in two splits.
+- Models are compared and tuned on dev. Test is run once, at the end.
+
+### Metrics
+
+| Metric | Definition |
+| --- | --- |
+| nDCG@10 | DCG over the top 10 with linear gain, `gain / log2(rank + 1)`, divided by the ideal DCG built from all judged products of the query. Gains follow the official task: E 1.0, S 0.1, C 0.01, I 0. Primary metric. |
+| nDCG | The same over the whole returned list. This is the number to compare with the official baseline. |
+| Recall@100 | Share of a query's Exact products that appear in the top 100. |
+| MRR@10 | Reciprocal rank of the first Exact product in the top 10, or 0 if there is none. |
+
+Each metric is averaged over queries. Tied scores are ordered by a seeded shuffle,
+never by input order, so a model that outputs a constant score gets no free credit.
+
+### Two settings
+
+| Setting | Candidates | What it measures |
+| --- | --- | --- |
+| `rerank` | Only the judged products of each query, about 20. This is the official ranking-task setting. | Whether the ranker orders E above S, C and I. |
+| `full` | The top 100 retrieved from the whole US catalogue, 1,215,854 products. | Whether retrieval finds the right products, and then how well they are ordered. |
+
+How to read them:
+
+- `rerank` has a high floor. About 79% of judged candidates are E or S and the lists
+  are short, so a random order already scores nDCG@10 0.574 on dev. Gains are read
+  against that floor, not against zero.
+- Recall@100 carries no information in `rerank`, because every candidate is already
+  in the list. It only matters in `full`.
+- `full` scores are a lower bound. A retrieved product without a judgement counts as
+  not relevant, although some of them would be judged relevant. Use `full` to compare
+  systems with each other, not as an absolute quality number.
+
+### Results so far
+
+Dev split, 2,089 queries.
+
+| Model | Setting | nDCG@10 | nDCG | Recall@100 | MRR@10 |
+| --- | --- | --- | --- | --- | --- |
+| Random order | rerank | 0.574 | 0.744 | 1.000 | 0.607 |
+
+```bash
+python scripts/prepare_data.py --raw-dir data/esci-data/shopping_queries_dataset --out-dir data/processed
+python scripts/bm25_baseline.py --data-dir data/processed --split dev   # random and BM25, both settings
 ```
 
 ## Layout
