@@ -68,6 +68,10 @@ Dev split, 2,089 queries.
 | Model | Setting | nDCG@10 | nDCG | Recall@100 | MRR@10 |
 | --- | --- | --- | --- | --- | --- |
 | Random order | rerank | 0.574 | 0.744 | 1.000 | 0.607 |
+| BM25, title only | rerank | 0.695 | 0.822 | 1.000 | 0.762 |
+| BM25, title + brand + bullet points | rerank | 0.700 | 0.822 | 1.000 | 0.751 |
+| BM25, title only | full | 0.253 | 0.330 | 0.473 | 0.397 |
+| BM25, title + brand + bullet points | full | 0.247 | 0.329 | 0.482 | 0.375 |
 
 ```bash
 python scripts/prepare_data.py --raw-dir data/esci-data/shopping_queries_dataset --out-dir data/processed
