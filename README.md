@@ -76,6 +76,10 @@ Dev split, 2,089 queries.
 | Two-tower, zero-shot (all-MiniLM-L6-v2) | full | 0.213 | 0.291 | 0.434 | 0.345 |
 | Two-tower, fine-tuned (in-batch negatives) | rerank | 0.720 | 0.835 | 1.000 | 0.777 |
 | Two-tower, fine-tuned (in-batch negatives) | full | 0.253 | 0.344 | 0.511 | 0.392 |
+| Two-tower, fine-tuned (hard negatives) | rerank | 0.728 | 0.840 | 1.000 | 0.784 |
+| Two-tower, fine-tuned (hard negatives) | full | 0.255 | 0.341 | 0.500 | 0.398 |
+| Two-tower, fine-tuned (hard negatives, E+S positives) | rerank | 0.727 | 0.838 | 1.000 | 0.777 |
+| Two-tower, fine-tuned (hard negatives, E+S positives) | full | 0.247 | 0.334 | 0.491 | 0.390 |
 
 ```bash
 python scripts/prepare_data.py --raw-dir data/esci-data/shopping_queries_dataset --out-dir data/processed
