@@ -4,3 +4,5 @@ time,model,setting,split,ndcg@10,ndcg,recall@100,mrr@10,n_queries
 2026-12-12 05:19,bm25_title,full,dev,0.2532,0.3296,0.4734,0.3973,2089
 2026-12-12 05:20,bm25_full,rerank,dev,0.7004,0.8215,0.9999,0.7514,2089
 2026-12-12 05:20,bm25_full,full,dev,0.2475,0.3294,0.4823,0.3754,2089
+2026-12-12 21:20,two_tower_zero_shot,full,dev,0.2132,0.2905,0.4341,0.3453,2089
+2026-12-12 21:20,two_tower_zero_shot,rerank,dev,0.7038,0.8247,1.0,0.7581,2089

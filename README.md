@@ -72,6 +72,8 @@ Dev split, 2,089 queries.
 | BM25, title + brand + bullet points | rerank | 0.700 | 0.822 | 1.000 | 0.751 |
 | BM25, title only | full | 0.253 | 0.330 | 0.473 | 0.397 |
 | BM25, title + brand + bullet points | full | 0.247 | 0.329 | 0.482 | 0.375 |
+| Two-tower, zero-shot (all-MiniLM-L6-v2) | rerank | 0.704 | 0.825 | 1.000 | 0.758 |
+| Two-tower, zero-shot (all-MiniLM-L6-v2) | full | 0.213 | 0.291 | 0.434 | 0.345 |
 
 ```bash
 python scripts/prepare_data.py --raw-dir data/esci-data/shopping_queries_dataset --out-dir data/processed
