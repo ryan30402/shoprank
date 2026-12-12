@@ -80,6 +80,28 @@ Dev split, 2,089 queries.
 | Two-tower, fine-tuned (hard negatives) | full | 0.255 | 0.341 | 0.500 | 0.398 |
 | Two-tower, fine-tuned (hard negatives, E+S positives) | rerank | 0.727 | 0.838 | 1.000 | 0.777 |
 | Two-tower, fine-tuned (hard negatives, E+S positives) | full | 0.247 | 0.334 | 0.491 | 0.390 |
+| Hybrid RRF: BM25 + two-tower (hard negatives) | full | 0.290 | 0.385 | 0.557 | 0.443 |
+| Hybrid RRF: BM25 + two-tower (in-batch negatives) | full | 0.286 | 0.383 | 0.557 | 0.442 |
+
+Hard negatives vs in-batch negatives, rerank nDCG@10: +0.008, 95% CI [+0.005, +0.011]
+(paired bootstrap over the 2,089 dev queries, 10,000 resamples). The interval excludes zero.
+
+BM25 and the two-tower retrieve different products. Of all Exact products of the dev
+queries, 33.6% are in both top-100 lists, 11.5% only in BM25's, 13.9% only in the
+two-tower's and 41.0% in neither. 43% of the Exact products that are retrieved at all
+come from just one system, which is why rank fusion reaches Recall@100 0.557, above
+BM25 (0.482) and the two-tower (0.500) alone. The 41% that neither system retrieves is
+a ceiling the ranking stage inherits in the `full` setting.
+
+Surface features do not explain which system wins. Only BM25 finds an Exact product for
+140 of the 2,089 dev queries, only the two-tower for 185, and neither for 223. In each of
+these groups queries average 3.7 to 3.9 words and 18 to 21% contain a digit, the same as
+the dev set overall. In random samples of 15 per group, the two-tower's unique wins include
+variant spellings (`sublimationprinter`, `mens raybans`), and BM25's include brand and model
+tokens and Spanish queries (`galco shoulder holster p365`, `zapatos antirresbalante dama`).
+The queries neither system answers include very broad ones (`tops for women plus size`,
+`new years eve dress`), where relevant products far outnumber the judged ones, so part of
+the 41% is likely the `full` setting's undercount rather than a retrieval miss.
 
 ```bash
 python scripts/prepare_data.py --raw-dir data/esci-data/shopping_queries_dataset --out-dir data/processed

@@ -12,3 +12,5 @@ time,model,setting,split,ndcg@10,ndcg,recall@100,mrr@10,n_queries
 2026-12-12 22:09,two_tower_hard,rerank,dev,0.7285,0.84,1.0,0.7839,2089
 2026-12-12 22:27,two_tower_hard_es,full,dev,0.2468,0.3343,0.4914,0.3902,2089
 2026-12-12 22:27,two_tower_hard_es,rerank,dev,0.7267,0.8381,1.0,0.7767,2089
+2026-12-12 22:37,hybrid_rrf,full,dev,0.2905,0.3852,0.5566,0.4427,2089
+2026-12-12 22:37,hybrid_rrf_inbatch,full,dev,0.286,0.3829,0.5568,0.4416,2089
