@@ -66,7 +66,7 @@ def main():
 
     data = Path(args.data_dir)
     examples = pd.read_parquet(data / "examples.parquet")
-    products = pd.read_parquet(data / "products.parquet")
+    products = pd.read_parquet(data / "products.parquet", columns=["product_id", "product_title"])
     dataset = build_dataset(examples, products, args.positives, args.hard_negatives, args.seed)
     print(f"training pairs: {len(dataset):,}  columns: {dataset.column_names}")
 

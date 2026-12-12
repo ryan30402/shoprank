@@ -48,7 +48,7 @@ def main():
 
     data = Path(args.data_dir)
     examples = pd.read_parquet(data / "examples.parquet")
-    products = pd.read_parquet(data / "products.parquet")
+    products = pd.read_parquet(data / "products.parquet", columns=["product_id", "product_title"])
     pairs = examples.merge(products[["product_id", "product_title"]], on="product_id", how="left")
     pairs["product_title"] = pairs["product_title"].fillna("")
 
