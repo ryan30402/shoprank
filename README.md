@@ -84,6 +84,9 @@ Dev split, 2,089 queries.
 | Hybrid RRF: BM25 + two-tower (in-batch negatives) | full | 0.2860 | 0.3829 | 0.5568 | 0.4416 |
 | LambdaMART, lexical features | rerank | 0.7154 | 0.8312 | 1.0000 | 0.7780 |
 | LambdaMART, lexical features + two-tower similarity | rerank | 0.7395 | 0.8453 | 1.0000 | 0.7969 |
+| Cross-encoder | rerank | 0.7599 | 0.8585 | 1.0000 | 0.8231 |
+| Cross-encoder, trained on half of the train queries | rerank | 0.7550 | 0.8569 | 1.0000 | 0.8220 |
+| LambdaMART stacked on two-tower and cross-encoder scores | rerank | 0.7626 | 0.8596 | 1.0000 | 0.8241 |
 
 Hard negatives vs in-batch negatives, rerank nDCG@10: +0.008, 95% CI [+0.005, +0.011]
 (paired bootstrap over the 2,089 dev queries, 10,000 resamples). The interval excludes zero.
