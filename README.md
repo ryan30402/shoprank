@@ -113,6 +113,33 @@ python scripts/prepare_data.py --raw-dir data/esci-data/shopping_queries_dataset
 python scripts/bm25_baseline.py --data-dir data/processed --split dev   # random and BM25, both settings
 ```
 
+### Error analysis
+
+Run on the stacked model, dev split (rerank nDCG@10 0.763).
+
+Raw scores per query group mislead, because groups differ in how hard their candidate lists
+are. Queries with a negation word (`without`, `not`, `no`, `non`; 179 of 2,089) score 0.688
+against 0.770 for the rest, but a random order also scores lower on them (0.474 against
+0.582): their lists are longer (30 candidates against 19) and hold fewer Exact products
+(36.6% against 43.5%). Measured as lift over a random order, the model does no worse on them
+(+0.214 against +0.187; difference +0.027, 95% CI [-0.005, +0.058], bootstrap). The same
+holds for long queries: those with nine words or more score 0.710 but gain +0.320 over
+random, the largest lift of any length bucket (only 35 queries).
+
+Reading the ranked lists of six of the lowest-scoring queries shows where the model does fail:
+
+| Failure | Example | What happened |
+| --- | --- | --- |
+| The excluded term counts as a match | `spin mop only no bucket` | Spin mops sold with a bucket (Irrelevant) rank above replacement handles (Exact) |
+| Same product family, wrong model | `fitbit charge hr` | Cables and bands for Inspire HR and Alta HR rank above a Charge 2 HR band (Exact) |
+| Relevance is not in the title | `bbc` | Titles such as "Episode 1" carry no signal; the one Exact product ranks last of 16 |
+| Labels are inconsistent | `1.5 quart saucepan without lid` | Two of the three Exact products are sold with a lid, as are several Substitutes |
+
+Several of the lowest scores come from queries with one or two Exact products among 16 to 40
+candidates, where a single label decides the score (`ventis mx4`, `patrick rothfuss doors of
+stone`). The neural models read only the product title, so brand, description and product
+type are the obvious next inputs.
+
 ## Layout
 
 | Path | What it holds |
