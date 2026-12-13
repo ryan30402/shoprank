@@ -87,6 +87,8 @@ Dev split, 2,089 queries.
 | Cross-encoder | rerank | 0.7599 | 0.8585 | 1.0000 | 0.8231 |
 | Cross-encoder, trained on half of the train queries | rerank | 0.7550 | 0.8569 | 1.0000 | 0.8220 |
 | LambdaMART stacked on two-tower and cross-encoder scores | rerank | 0.7626 | 0.8596 | 1.0000 | 0.8241 |
+| Cross-encoder on title + brand + bullet points, half of the train queries | rerank | 0.7657 | 0.8627 | 1.0000 | 0.8299 |
+| LambdaMART stacked on two-tower and full-text cross-encoder scores | rerank | 0.7699 | 0.8647 | 1.0000 | 0.8339 |
 
 Hard negatives vs in-batch negatives, rerank nDCG@10: +0.008, 95% CI [+0.005, +0.011]
 (paired bootstrap over the 2,089 dev queries, 10,000 resamples). The interval excludes zero.
@@ -139,6 +141,28 @@ Several of the lowest scores come from queries with one or two Exact products am
 candidates, where a single label decides the score (`ventis mx4`, `patrick rothfuss doors of
 stone`). The neural models read only the product title, so brand, description and product
 type are the obvious next inputs.
+
+Following up on that last point, a cross-encoder that reads title, brand and bullet points
+(256 tokens instead of 128) was trained on the same half of the train queries as the
+title-only one. Rerank nDCG@10 on dev rose from 0.755 to 0.766 (+0.011, 95% CI [+0.006,
++0.016], paired bootstrap), and the stacked model built on it from 0.763 to 0.770 (+0.007,
+95% CI [+0.003, +0.012]). The cost is speed: scoring on a T4 fell from about 4,700 to about
+1,250 pairs per second. No further changes were made after this one.
+
+### Final test results
+
+Test split, run once after every modelling choice above was made on dev. Early stopping
+uses dev, never test.
+
+| Model | Setting | nDCG@10 | nDCG | Recall@100 | MRR@10 |
+| --- | --- | --- | --- | --- | --- |
+| Random order | rerank | 0.5802 | 0.7480 | 1.0000 | 0.6104 |
+| BM25, title only | rerank | 0.6974 | 0.8218 | 1.0000 | 0.7554 |
+| BM25, title only | full | 0.2499 | 0.3269 | 0.4686 | 0.3948 |
+| BM25, title + brand + bullet points | rerank | 0.7021 | 0.8245 | 1.0000 | 0.7560 |
+| BM25, title + brand + bullet points | full | 0.2530 | 0.3353 | 0.4876 | 0.3903 |
+| LambdaMART stacked on two-tower and cross-encoder scores | rerank | 0.7644 | 0.8619 | 1.0000 | 0.8301 |
+| LambdaMART stacked on two-tower and full-text cross-encoder scores | rerank | 0.7710 | 0.8652 | 1.0000 | 0.8354 |
 
 ## Layout
 
