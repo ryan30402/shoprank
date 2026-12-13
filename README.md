@@ -67,21 +67,23 @@ Dev split, 2,089 queries.
 
 | Model | Setting | nDCG@10 | nDCG | Recall@100 | MRR@10 |
 | --- | --- | --- | --- | --- | --- |
-| Random order | rerank | 0.574 | 0.744 | 1.000 | 0.607 |
-| BM25, title only | rerank | 0.695 | 0.822 | 1.000 | 0.762 |
-| BM25, title + brand + bullet points | rerank | 0.700 | 0.822 | 1.000 | 0.751 |
-| BM25, title only | full | 0.253 | 0.330 | 0.473 | 0.397 |
-| BM25, title + brand + bullet points | full | 0.247 | 0.329 | 0.482 | 0.375 |
-| Two-tower, zero-shot (all-MiniLM-L6-v2) | rerank | 0.704 | 0.825 | 1.000 | 0.758 |
-| Two-tower, zero-shot (all-MiniLM-L6-v2) | full | 0.213 | 0.291 | 0.434 | 0.345 |
-| Two-tower, fine-tuned (in-batch negatives) | rerank | 0.720 | 0.835 | 1.000 | 0.777 |
-| Two-tower, fine-tuned (in-batch negatives) | full | 0.253 | 0.344 | 0.511 | 0.392 |
-| Two-tower, fine-tuned (hard negatives) | rerank | 0.728 | 0.840 | 1.000 | 0.784 |
-| Two-tower, fine-tuned (hard negatives) | full | 0.255 | 0.341 | 0.500 | 0.398 |
-| Two-tower, fine-tuned (hard negatives, E+S positives) | rerank | 0.727 | 0.838 | 1.000 | 0.777 |
-| Two-tower, fine-tuned (hard negatives, E+S positives) | full | 0.247 | 0.334 | 0.491 | 0.390 |
-| Hybrid RRF: BM25 + two-tower (hard negatives) | full | 0.290 | 0.385 | 0.557 | 0.443 |
-| Hybrid RRF: BM25 + two-tower (in-batch negatives) | full | 0.286 | 0.383 | 0.557 | 0.442 |
+| Random order | rerank | 0.5744 | 0.7443 | 0.9999 | 0.6073 |
+| BM25, title only | rerank | 0.6951 | 0.8215 | 0.9999 | 0.7616 |
+| BM25, title only | full | 0.2532 | 0.3296 | 0.4734 | 0.3973 |
+| BM25, title + brand + bullet points | rerank | 0.7004 | 0.8215 | 0.9999 | 0.7514 |
+| BM25, title + brand + bullet points | full | 0.2475 | 0.3294 | 0.4823 | 0.3754 |
+| Two-tower, zero-shot (all-MiniLM-L6-v2) | rerank | 0.7038 | 0.8247 | 1.0000 | 0.7581 |
+| Two-tower, zero-shot (all-MiniLM-L6-v2) | full | 0.2132 | 0.2905 | 0.4341 | 0.3453 |
+| Two-tower, fine-tuned (in-batch negatives) | rerank | 0.7205 | 0.8351 | 1.0000 | 0.7767 |
+| Two-tower, fine-tuned (in-batch negatives) | full | 0.2529 | 0.3438 | 0.5107 | 0.3919 |
+| Two-tower, fine-tuned (hard negatives) | rerank | 0.7285 | 0.8400 | 1.0000 | 0.7839 |
+| Two-tower, fine-tuned (hard negatives) | full | 0.2547 | 0.3414 | 0.5002 | 0.3980 |
+| Two-tower, fine-tuned (hard negatives, E+S positives) | rerank | 0.7267 | 0.8381 | 1.0000 | 0.7767 |
+| Two-tower, fine-tuned (hard negatives, E+S positives) | full | 0.2468 | 0.3343 | 0.4914 | 0.3902 |
+| Hybrid RRF: BM25 + two-tower (hard negatives) | full | 0.2905 | 0.3852 | 0.5566 | 0.4427 |
+| Hybrid RRF: BM25 + two-tower (in-batch negatives) | full | 0.2860 | 0.3829 | 0.5568 | 0.4416 |
+| LambdaMART, lexical features | rerank | 0.7154 | 0.8312 | 1.0000 | 0.7780 |
+| LambdaMART, lexical features + two-tower similarity | rerank | 0.7395 | 0.8453 | 1.0000 | 0.7969 |
 
 Hard negatives vs in-batch negatives, rerank nDCG@10: +0.008, 95% CI [+0.005, +0.011]
 (paired bootstrap over the 2,089 dev queries, 10,000 resamples). The interval excludes zero.
