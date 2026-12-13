@@ -41,6 +41,7 @@ LABELS = {
     "stack_text": "LambdaMART stacked on two-tower and full-text cross-encoder scores",
     "stack_final": "LambdaMART stacked on two-tower and cross-encoder scores",
     "stack_text_final": "LambdaMART stacked on two-tower and full-text cross-encoder scores",
+    "hybrid_ce_text": "End to end: hybrid retrieval, top 100 reranked by the full-text cross-encoder",
 }
 
 
