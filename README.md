@@ -164,6 +164,15 @@ uses dev, never test.
 | LambdaMART stacked on two-tower and cross-encoder scores | rerank | 0.7644 | 0.8619 | 1.0000 | 0.8301 |
 | LambdaMART stacked on two-tower and full-text cross-encoder scores | rerank | 0.7710 | 0.8652 | 1.0000 | 0.8354 |
 
+The final model is the last row: rerank nDCG@10 0.771 on test, against 0.702 for BM25 and
+0.580 for a random order. The gain from the full-text cross-encoder is +0.007 on test, the
+same as on dev, and nDCG@10 on test is within 0.006 of dev for every model, so choosing on
+dev did not overfit it. For reference, the dataset paper's baseline, a MiniLM-L-12
+cross-encoder fine-tuned on query and title, reports nDCG 0.857 on the English public test
+set of 4,477 queries ([Reddy et al., 2022](https://arxiv.org/abs/2206.06588)). The `test`
+split here has 8,956 queries, so the comparison with this model's nDCG of 0.865 is
+indicative, not exact. The two-tower and hybrid retrieval models were evaluated on dev only.
+
 ## Layout
 
 | Path | What it holds |
