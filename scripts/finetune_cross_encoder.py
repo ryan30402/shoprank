@@ -1,6 +1,8 @@
-"""Fine-tune a cross-encoder reranker on (query, title) pairs and score the judged candidates.
+"""Fine-tune a cross-encoder reranker on (query, product text) pairs and score the judged candidates.
 
     python scripts/finetune_cross_encoder.py --out models/cross_encoder
+    # read title + brand + bullet points instead of the title alone
+    python scripts/finetune_cross_encoder.py --text-col text --max-length 256 --out models/cross_encoder_text
     # for stacking: train on the even-query half, so LambdaMART can train on the unseen odd half
     python scripts/finetune_cross_encoder.py --train-part a --out models/cross_encoder_a
 
@@ -39,7 +41,9 @@ def main():
     ap.add_argument("--epochs", type=float, default=1.0)
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--lr", type=float, default=2e-5)
-    ap.add_argument("--max-length", type=int, default=128)
+    ap.add_argument("--text-col", default="product_title",
+                    help="product column the model reads; 'text' is title + brand + bullet points")
+    ap.add_argument("--max-length", type=int, default=128, help="token budget for query + product text")
     ap.add_argument("--max-steps", type=int, default=-1, help="for smoke tests")
     ap.add_argument("--features-dir", default="features")
     ap.add_argument("--results", default="results/results.csv")
@@ -48,9 +52,11 @@ def main():
 
     data = Path(args.data_dir)
     examples = pd.read_parquet(data / "examples.parquet")
-    products = pd.read_parquet(data / "products.parquet", columns=["product_id", "product_title"])
-    pairs = examples.merge(products[["product_id", "product_title"]], on="product_id", how="left")
-    pairs["product_title"] = pairs["product_title"].fillna("")
+    products = pd.read_parquet(data / "products.parquet", columns=["product_id", args.text_col])
+    products = products.rename(columns={args.text_col: "product_text"})
+    pairs = examples.merge(products, on="product_id", how="left")
+    pairs["product_text"] = pairs["product_text"].fillna("")
+    del products
 
     seen = pairs["split"] == "train"
     if args.train_part == "a":
@@ -58,7 +64,7 @@ def main():
     train = pairs[seen]
     # The gain (1.0 / 0.1 / 0.01 / 0.0) is the soft label, as in the official baseline.
     dataset = Dataset.from_dict(
-        {"query": train["query"].tolist(), "title": train["product_title"].tolist(), "label": train["gain"].astype(float).tolist()}
+        {"query": train["query"].tolist(), "text": train["product_text"].tolist(), "label": train["gain"].astype(float).tolist()}
     )
     print(f"training pairs: {len(dataset):,}")
 
@@ -83,7 +89,7 @@ def main():
     # Score only pairs the model never trained on.
     unseen = pairs[~seen]
     scores = model.predict(
-        list(zip(unseen["query"], unseen["product_title"])), batch_size=128, show_progress_bar=True
+        list(zip(unseen["query"], unseen["product_text"])), batch_size=128, show_progress_bar=True
     )
     scored = unseen[["query_id", "product_id", "split", "gain"]].assign(**{f"{args.name}_score": scores})
     Path(args.features_dir).mkdir(parents=True, exist_ok=True)
