@@ -9,3 +9,6 @@ models/
 mlruns/
 results/toy_results.csv
 results/*_per_query.parquet
+
+.DS_Store
+features/
