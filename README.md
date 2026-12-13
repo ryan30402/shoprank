@@ -163,15 +163,19 @@ uses dev, never test.
 | BM25, title + brand + bullet points | full | 0.2530 | 0.3353 | 0.4876 | 0.3903 |
 | LambdaMART stacked on two-tower and cross-encoder scores | rerank | 0.7644 | 0.8619 | 1.0000 | 0.8301 |
 | LambdaMART stacked on two-tower and full-text cross-encoder scores | rerank | 0.7710 | 0.8652 | 1.0000 | 0.8354 |
+| Two-tower, fine-tuned (hard negatives) | rerank | 0.7327 | 0.8421 | 1.0000 | 0.7914 |
+| Two-tower, fine-tuned (hard negatives) | full | 0.2456 | 0.3362 | 0.4980 | 0.3929 |
+| Hybrid RRF: BM25 + two-tower (hard negatives) | full | 0.2893 | 0.3850 | 0.5591 | 0.4473 |
 
-The final model is the last row: rerank nDCG@10 0.771 on test, against 0.702 for BM25 and
+The final ranker is the last stacked model in the table: rerank nDCG@10 0.771 on test, against 0.702 for BM25 and
 0.580 for a random order. The gain from the full-text cross-encoder is +0.007 on test, the
-same as on dev, and nDCG@10 on test is within 0.006 of dev for every model, so choosing on
+same as on dev, and nDCG@10 on test is within 0.01 of dev for every model, so choosing on
 dev did not overfit it. For reference, the dataset paper's baseline, a MiniLM-L-12
 cross-encoder fine-tuned on query and title, reports nDCG 0.857 on the English public test
 set of 4,477 queries ([Reddy et al., 2022](https://arxiv.org/abs/2206.06588)). The `test`
 split here has 8,956 queries, so the comparison with this model's nDCG of 0.865 is
-indicative, not exact. The two-tower and hybrid retrieval models were evaluated on dev only.
+indicative, not exact. In the `full` setting on test, hybrid
+retrieval reaches Recall@100 0.559, against 0.488 for BM25 and 0.498 for the two-tower alone.
 
 ## Layout
 

@@ -28,3 +28,6 @@ time,model,setting,split,ndcg@10,ndcg,recall@100,mrr@10,n_queries
 2026-12-13 11:03,bm25_full,full,test,0.253,0.3353,0.4876,0.3903,8956
 2026-12-13 11:04,stack_final,rerank,test,0.7644,0.8619,1.0,0.8301,8956
 2026-12-13 11:06,stack_text_final,rerank,test,0.771,0.8652,1.0,0.8354,8956
+2026-12-13 11:39,two_tower_hard,full,test,0.2456,0.3362,0.498,0.3929,8956
+2026-12-13 11:39,two_tower_hard,rerank,test,0.7327,0.8421,1.0,0.7914,8956
+2026-12-13 11:43,hybrid_rrf,full,test,0.2893,0.385,0.5591,0.4473,8956
